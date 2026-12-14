@@ -1,0 +1,39 @@
+# venv
+.venv/
+venv/
+env/
+ENV/
+
+# Питон
+__pycache__/
+*.py[codz]
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# poetry.lock
+
+# Данные и моедль
+data/raw/
+data/processed/
+models/
+*.csv
+*.parquet
+*.pkl
+*.joblib
+!data/raw/.gitkeep
+
+# Кэш
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+htmlcov/
+.coverage
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store

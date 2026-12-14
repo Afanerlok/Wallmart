@@ -17,8 +17,20 @@ def melt_sales(sales_df: pd.DataFrame) -> pd.DataFrame:
 
 def attach_calendar(df: pd.DataFrame, calendar: pd.DataFrame) -> pd.DataFrame:
     cal = calendar[
-        ["d", "date", "wm_yr_wk", "weekday", "wday", "month", "year",
-         "event_name_1", "event_type_1", "snap_CA", "snap_TX", "snap_WI"]
+        [
+            "d",
+            "date",
+            "wm_yr_wk",
+            "weekday",
+            "wday",
+            "month",
+            "year",
+            "event_name_1",
+            "event_type_1",
+            "snap_CA",
+            "snap_TX",
+            "snap_WI",
+        ]
     ].copy()
     cal["d_num"] = cal["d"].str.replace("d_", "", regex=False).astype(int)
     return df.merge(cal.drop(columns=["d"]), on="d_num", how="left")

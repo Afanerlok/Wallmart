@@ -14,10 +14,7 @@ def save_submission(
     sub["id"] = sub["id"].astype(str)
     sub["F"] = "F" + (sub["d_num"] - full_end).astype(str)
 
-    submission = (
-        sub.pivot(index="id", columns="F", values="pred")
-        .reset_index()
-    )
+    submission = sub.pivot(index="id", columns="F", values="pred").reset_index()
     submission.columns.name = None
 
     f_cols = [f"F{i}" for i in range(1, horizon + 1)]

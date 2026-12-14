@@ -32,9 +32,7 @@ def main(config_path: Path) -> None:
         cal_for_future = calendar[
             ["d", "weekday", "month", "event_name_1", "snap_CA", "snap_TX", "snap_WI"]
         ].copy()
-        cal_for_future["d_num"] = (
-            cal_for_future["d"].str.replace("d_", "", regex=False).astype(int)
-        )
+        cal_for_future["d_num"] = cal_for_future["d"].str.replace("d_", "", regex=False).astype(int)
         cal_for_future = cal_for_future.drop(columns=["d"])
 
     with stage("build future rows"):

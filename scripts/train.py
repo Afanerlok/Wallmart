@@ -56,9 +56,7 @@ def main(config_path: Path) -> None:
         logger.info("  train=%s, valid=%s", x_train.shape, x_valid.shape)
 
     with stage("build LightGBM Datasets"):
-        dtrain = lgb.Dataset(
-            x_train, y_train, categorical_feature=CAT_COLS, free_raw_data=True
-        )
+        dtrain = lgb.Dataset(x_train, y_train, categorical_feature=CAT_COLS, free_raw_data=True)
         dvalid = lgb.Dataset(
             x_valid,
             y_valid,
@@ -92,9 +90,7 @@ def main(config_path: Path) -> None:
         full_mask = sales_feat["d_num"] <= cfg.full_end
         x_full = sales_feat.loc[full_mask, use_cols]
         y_full = sales_feat.loc[full_mask, "sales"].to_numpy(np.int32)
-        dfull = lgb.Dataset(
-            x_full, y_full, categorical_feature=CAT_COLS, free_raw_data=True
-        )
+        dfull = lgb.Dataset(x_full, y_full, categorical_feature=CAT_COLS, free_raw_data=True)
         dfull.construct()
         del x_full, y_full, sales_feat
         gc.collect()

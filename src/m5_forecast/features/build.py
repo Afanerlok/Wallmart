@@ -56,8 +56,6 @@ def add_features(df: pd.DataFrame) -> pd.DataFrame:
     df["price_roll28"] = df.groupby("id")["sell_price"].transform(
         lambda s: s.rolling(28, min_periods=1).mean()
     )
-    df["price_ratio"] = (
-        df["sell_price"] / (df["price_roll28"] + 1e-6)
-    ).astype("float32")
+    df["price_ratio"] = (df["sell_price"] / (df["price_roll28"] + 1e-6)).astype("float32")
 
     return df

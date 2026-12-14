@@ -63,8 +63,11 @@ Baseline-решение для соревнования M5 Forecasting — Accur
 │           ├── io.py
 │           └── log.py
 ├── tests/
+│   ├── test_config.py
+│   └── test_transform.py
 ├── .github/workflows/ci.yml
 ├── .pre-commit-config.yaml
+├── .vscode/settings.json
 ├── Makefile
 ├── pyproject.toml
 ├── poetry.lock

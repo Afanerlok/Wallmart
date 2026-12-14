@@ -16,9 +16,9 @@ def test_melt_sales() -> None:
             "d_2": [20],
         }
     )
-    
+
     melted = melt_sales(df)
-    
+
     assert len(melted) == 2
     assert "sales" in melted.columns
     assert "d_num" in melted.columns

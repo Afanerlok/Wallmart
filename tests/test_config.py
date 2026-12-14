@@ -11,9 +11,9 @@ def test_config_from_yaml(tmp_path: Path) -> None:
         "data_dir: data/raw\nhorizon: 28\nlgb_params:\n  objective: tweedie\n",
         encoding="utf-8",
     )
-    
+
     cfg = Config.from_yaml(config_file)
-    
+
     assert cfg.horizon == 28
     assert cfg.lgb_params["objective"] == "tweedie"
     assert cfg.data_dir == Path("data/raw")
